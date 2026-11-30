@@ -8,10 +8,9 @@ name: Deploy web
 # approved, behind the `production` environment of GitHub (required reviewers). Without the
 # project of Vercel (vars.VERCEL_PROJECT_ID, question 96), every job is skipped.
 
+# No automatic run (2026-11-30, minutes of GitHub Actions): the `preview` job, started by a green
+# CI, is idle until a `workflow_run` trigger on the CI comes back; production stays by hand.
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
   workflow_dispatch:
     inputs:
       ref:

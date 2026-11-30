@@ -1,12 +1,11 @@
 name: CI
 
-# Level 2 of the verification (docs/architecture/testing.md, ADR 0123): blocking at each push and
-# pull request, 15 minutes at most. The suites of level 3 run in nightly.yaml.
+# Level 2 of the verification (docs/architecture/testing.md, ADR 0123): 15 minutes at most, run
+# by hand only (gh workflow run ci.yaml --ref main): no automatic run, to spare the minutes of
+# GitHub Actions. The suites of level 3 run in nightly.yaml.
 
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}

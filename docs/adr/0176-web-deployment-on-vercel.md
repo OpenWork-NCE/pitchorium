@@ -14,6 +14,10 @@ L'application web (Next.js 16) doit pouvoir être mise en ligne dès que les com
 - Vercel Analytics et Speed Insights servis par le site (`/_vercel/*`) : aucune origine dans la CSP, aucun consentement (ADR 0158).
 - Procédure, retour arrière et vérifications : `docs/operations/deployment-web.md`.
 
+## Révision (2026-11-30)
+
+Le déploiement de préproduction après chaque CI verte est suspendu : aucun workflow ne se lance plus seul (ADR 0123) ; la production reste déployée à la main.
+
 ## Conséquences
 
 - Un conteneur `next start` reste possible : les en-têtes de cache et de sécurité sont dans `next.config.ts`, indépendants de l'hébergeur.

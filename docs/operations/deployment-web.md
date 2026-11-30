@@ -44,7 +44,7 @@ L'api de chaque environnement liste l'origine du web dans `WEB_APP_URL`, `CORS_O
 
 ## Déployer
 
-1. **Préproduction** : automatique. Quand la CI d'un commit de `main` ou d'une pull request est verte, le job `preview` construit ce commit avec les variables Preview (`vercel pull`, `vercel build`) et le déploie (`vercel deploy --prebuilt`) ; l'adresse figure dans le résumé du run. Un déploiement de `main` reçoit ensuite le domaine fixe de la préproduction (`vercel alias set`, variable `VERCEL_STAGING_DOMAIN`).
+1. **Préproduction** : en attente. Les workflows ne se lancent plus seuls (2026-11-30, ADR 0123) ; en rétablissant le déclencheur `workflow_run` sur la CI dans `deploy-web.yaml` : quand la CI d'un commit de `main` ou d'une pull request est verte, le job `preview` construit ce commit avec les variables Preview (`vercel pull`, `vercel build`) et le déploie (`vercel deploy --prebuilt`) ; l'adresse figure dans le résumé du run. Un déploiement de `main` reçoit ensuite le domaine fixe de la préproduction (`vercel alias set`, variable `VERCEL_STAGING_DOMAIN`).
 2. **Production** : `gh workflow run deploy-web.yaml -f ref=<commit ou étiquette>` ; le job vérifie que la CI de ce commit est verte, attend l'approbation de l'environnement `production` de GitHub, construit avec les variables Production et déploie (`--prod`).
 3. Après chaque mise en production : en-têtes de sécurité et CSP sans violation (console, rapports Sentry), `robots.txt` et `sitemap.xml` sur le domaine définitif, une image de partage, la connexion (Turnstile, OAuth), les langues actives, un événement de test dans Sentry avec sa pile lisible.
 

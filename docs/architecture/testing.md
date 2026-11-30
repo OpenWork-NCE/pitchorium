@@ -16,9 +16,9 @@ Ni `verify:clean`, ni Lighthouse, ni captures de revue à ce niveau.
 
 Tests unitaires et stories ensemble (`vitest run` sans `--project`, FRONT 7, A3) : permis et vert. `active-locales.spec` y dépassait son délai : il relit un module neuf à chaque test (`vi.resetModules`) et faussait toutes les horloges avant de l'importer ; à côté des stories, l'import attendait la transformation par le lanceur de modules, dont les minuteries étaient fausses, et le test s'arrêtait à 5 s. Le module est désormais importé avant de fausser l'horloge, et seule `Date` est faussée. Un test qui fausse les minuteries n'importe rien ensuite.
 
-## Niveau 2 : avant de pousser, et en CI à chaque push
+## Niveau 2 : avant de pousser, puis en CI à la demande
 
-Bloquant. Workflow `.github/workflows/ci.yaml`, 15 minutes au plus ; le job `level-2` résume tous les autres (vert si chacun a réussi ou a été écarté par un filtre de chemins).
+Bloquant. Workflow `.github/workflows/ci.yaml`, 15 minutes au plus, déclenché à la main (`gh workflow run ci.yaml --ref main`) : aucun workflow ne se lance seul depuis le 2026-11-30 (ADR 0123) ; le job `level-2` résume tous les autres (vert si chacun a réussi ou a été écarté par un filtre de chemins).
 
 - Formatage (`format:check`) et absence des caractères U+2500 à U+257F (`check:box-drawing`) : toujours.
 - Lint, frontières (règles ESLint), typecheck, tests unitaires.
@@ -30,7 +30,7 @@ Bloquant. Workflow `.github/workflows/ci.yaml`, 15 minutes au plus ; le job `lev
 - Lighthouse : un passage sur une page de chaque sorte (éditoriale, authentification, fil, profil public, publication publique), mêmes seuils (`LHCI_RUNS=1`, `LHCI_SCOPE=representative`) ; le fil, l'accueil et le profil public ont trois passages, le Total Blocking Time du fil et le Largest Contentful Paint de l'accueil et des pages de ressources jugés sur leur médiane, et le ralentissement du processeur est calibré sur la médiane de trois mesures (ADR 0163).
 - Storybook : stories comme tests dans les deux thèmes et captures de revue comparées aux captures commitées (`review:check`, compositions de Storybook et pages des projets sur le build `.next-e2e` du job de build), seulement si un composant, une story, un style, les traductions ou les tokens changent.
 - Cohérence : migrations (`db:check`, `db:generate` sans différence), OpenAPI et client Orval à jour, clés de traduction (`i18n:check`), code mort (knip).
-- Sécurité : secrets de l'historique (gitleaks), dépendances vulnérables, licences ; image Docker construite et analysée par Trivy ; CodeQL (workflow `codeql.yaml`).
+- Sécurité : secrets de l'historique (gitleaks), dépendances vulnérables, licences ; image Docker construite et analysée par Trivy ; CodeQL (workflow `codeql.yaml`, à la main).
 - Conventional Commits (pull requests).
 
 Filtres de chemins (`scripts/ci/changed-areas.mjs`), prudents : la base est le dernier run vert de `main` (ou la base de la pull request) ; sans base connue, ou si un fichier partagé change (`.github/`, `scripts/`, `infra/`, fichiers de la racine), tout s'exécute.

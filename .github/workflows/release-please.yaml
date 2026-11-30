@@ -2,10 +2,10 @@ name: Release
 
 # Semantic versioning from the Conventional Commits (docs/operations/deployment.md): keeps a
 # release pull request with the next version and its changelog. Nothing is published until a
-# maintainer merges it; the merge creates the tag and the GitHub release.
+# maintainer merges it; the merge creates the tag and the GitHub release. Run by hand only
+# (gh workflow run release-please.yaml --ref main): no automatic run.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
