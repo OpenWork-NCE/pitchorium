@@ -22,3 +22,7 @@ Chaque push exécutait toutes les vérifications : parcours contre la vraie api 
 - Une régression propre à Firefox ou WebKit, un parcours non critique, une page de Lighthouse hors échantillon ou la variance entre passages de Lighthouse sont vus au plus tard la nuit suivante, ou au déclenchement manuel avant une version.
 - Un échec nocturne n'est pas bloquant par lui-même : l'issue ouverte doit être traitée avant la suite du travail.
 - Le job `level-2` devient le seul contrôle requis pour la protection de branche.
+
+## Révision (2026-11-30)
+
+L'exécution nocturne planifiée de `nightly.yaml` est retirée : le niveau 3 ne tourne plus qu'à la main (`gh workflow run nightly.yaml --ref main`), avant une version et en fin de prompt. Les régressions qu'il couvre seul sont donc vues au prochain déclenchement manuel, plus la nuit suivante.

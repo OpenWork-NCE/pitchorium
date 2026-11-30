@@ -16,5 +16,5 @@ Les parcours critiques du niveau 2 (ADR 0123, 0127) passaient par Cloudflare : l
 
 ## Conséquences
 
-- Le niveau 2 ne dépend plus de Cloudflare ; le vrai widget, la CSP réelle de son cadre et le vrai siteverify restent vérifiés chaque nuit.
+- Le niveau 2 ne dépend plus de Cloudflare ; le vrai widget, la CSP réelle de son cadre et le vrai siteverify restent vérifiés au niveau 3.
 - Le contrat de la doublure suit celui de Cloudflare à la main : un changement de l'api de Cloudflare se voit au niveau 3.

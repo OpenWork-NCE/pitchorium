@@ -1,12 +1,10 @@
 name: Nightly
 
-# Level 3 of the verification (docs/architecture/testing.md, ADR 0123): every night, and on demand
-# before a release or at the end of a prompt (gh workflow run nightly.yaml). A failure opens an
-# issue (or comments the open one) with the link to the run, whose artifacts hold the traces.
+# Level 3 of the verification (docs/architecture/testing.md, ADR 0123): on demand only, before a
+# release or at the end of a prompt (gh workflow run nightly.yaml). A failure opens an issue (or
+# comments the open one) with the link to the run, whose artifacts hold the traces.
 
 on:
-  schedule:
-    - cron: '17 2 * * *'
   workflow_dispatch:
 
 concurrency:

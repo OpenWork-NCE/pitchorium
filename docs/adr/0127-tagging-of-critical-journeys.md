@@ -33,4 +33,4 @@ L'étiquette `@critical` des parcours contre la vraie api (`apps/web/e2e-live`) 
 
 - Le push exécute environ 3 min de parcours (durées mesurées dans la CI), contre 21,6 min.
 - Firefox et WebKit ne sont plus vérifiés à chaque push : une régression propre à un moteur est vue par le niveau 3, la nuit suivante ou au déclenchement manuel avant une version.
-- Ajouter un parcours demande de décider de son étiquette ; un parcours sans étiquette reste vérifié chaque nuit.
+- Ajouter un parcours demande de décider de son étiquette ; un parcours sans étiquette reste vérifié au niveau 3.
